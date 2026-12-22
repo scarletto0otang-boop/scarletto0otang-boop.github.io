@@ -428,7 +428,7 @@
             <h1 class="gothic-display">words as weapon</h1>
         </div>
         <div class="hero-meta">
-            <p class="subtitle gothic-display">Drowing shadows</p>
+            <p class="subtitle gothic-display">writing‘s on the wall</p>
             <span class="edition" id="edition-count">Online Archive / scarlettohara.cn</span>
         </div>
     </section>
@@ -454,8 +454,8 @@
         <span>© 2026 SCARLETT O'HARA · scarlettohara.cn</span>
         <div class="footer-contacts">
             <a href="mailto:scarlettoohara@outlook.com">Email: scarlettoohara@outlook.com</a>
-            <span>Xiaohongshu: Scarelettohara</span>
-            <a href="https://instagram.com/tang_yanning" target="_blank" rel="noopener">Instagram: @tang_yanning</a>
+            <a id="xhs-link" href="https://xhslink.com/o/2ddGkMXP8zz" target="_blank" rel="noopener">Xiaohongshu: Scarelettohara</a>
+            <a id="ig-link" href="https://instagram.com/tang_yanning" target="_blank" rel="noopener">Instagram: @tang_yanning</a>
         </div>
     </footer>
 
@@ -465,6 +465,8 @@
     </div>
 
     <script>
+        const XIAOHONGSHU_PROFILE_URL = "https://xhslink.com/o/2ddGkMXP8zz";
+
         const artworks = [
             '1.jpg',
             '2.jpg',
@@ -477,6 +479,11 @@
             'video2.mp4',
             'video3.mp4',
         ];
+
+        const xhsLink = document.getElementById('xhs-link');
+        if (xhsLink && XIAOHONGSHU_PROFILE_URL) {
+            xhsLink.href = XIAOHONGSHU_PROFILE_URL;
+        }
 
         const track = document.getElementById('gallery-track');
         const editionCount = document.getElementById('edition-count');
