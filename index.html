@@ -174,37 +174,6 @@
             transform: scale(1.03);
         }
 
-        /* 博物馆展签 (Placard) */
-        .placard {
-            margin-top: 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            border-top: 1px solid var(--border-line);
-            padding-top: 12px;
-        }
-
-        .placard-title {
-            font-size: 1.25rem;
-            font-weight: 400;
-            margin: 0;
-            color: var(--ink);
-        }
-
-        .placard-num {
-            font-size: 0.72rem;
-            letter-spacing: 0.18em;
-            color: var(--ink-light);
-            margin-right: 10px;
-        }
-
-        .placard-meta {
-            font-size: 0.78rem;
-            letter-spacing: 0.08em;
-            color: var(--ink-light);
-            text-align: right;
-        }
-
         /* 滚动渐显动画 */
         .reveal {
             opacity: 0;
@@ -274,16 +243,9 @@
 
         .lightbox img {
             max-width: 88vw;
-            max-height: 80vh;
+            max-height: 85vh;
             object-fit: contain;
             box-shadow: 0 24px 60px rgba(0,0,0,0.5);
-        }
-
-        .lightbox-caption {
-            margin-top: 20px;
-            color: #D8D4CC;
-            font-size: 0.9rem;
-            letter-spacing: 0.12em;
         }
 
         .lightbox-close {
@@ -358,47 +320,31 @@
     <main class="exhibition" id="works">
         <!-- 第一组：大幅主图 + 错落副图 -->
         <div class="artwork-row">
-            <figure class="artwork pos-1 reveal" onclick="openLightbox('1.jpg', 'Plate I — Silent Horizon / 静默地平线 · 2026')">
+            <figure class="artwork pos-1 reveal" onclick="openLightbox('微信图片_20261024213053_79_1.jpg')">
                 <div class="frame">
-                    <img src="1.jpg" alt="Plate I — Silent Horizon">
+                    <img src="微信图片_20261024213053_79_1.jpg" alt="Artwork 1">
                 </div>
-                <figcaption class="placard">
-                    <h2 class="placard-title serif"><span class="placard-num">I.</span>Silent Horizon / 静默地平线</h2>
-                    <span class="placard-meta">Digital Photography · 2026</span>
-                </figcaption>
             </figure>
 
-            <figure class="artwork pos-2 reveal" onclick="openLightbox('2.jpg', 'Plate II — Afterglow Study / 余晖习作 · 2026')">
+            <figure class="artwork pos-2 reveal" onclick="openLightbox('微信图片_20261024213055_80_1.jpg')">
                 <div class="frame">
-                    <img src="2.jpg" alt="Plate II — Afterglow Study">
+                    <img src="微信图片_20261024213055_80_1.jpg" alt="Artwork 2">
                 </div>
-                <figcaption class="placard">
-                    <h2 class="placard-title serif"><span class="placard-num">II.</span>Afterglow Study / 余晖习作</h2>
-                    <span class="placard-meta">Archival Print · 2026</span>
-                </figcaption>
             </figure>
         </div>
 
         <!-- 第二组：偏左小幅 + 右侧大幅收尾 -->
         <div class="artwork-row">
-            <figure class="artwork pos-3 reveal" onclick="openLightbox('3.jpg', 'Plate III — Fragile Geometry / 脆弱几何 · 2026')">
+            <figure class="artwork pos-3 reveal" onclick="openLightbox('微信图片_20261222233151_734_1.jpg')">
                 <div class="frame">
-                    <img src="3.jpg" alt="Plate III — Fragile Geometry">
+                    <img src="微信图片_20261222233151_734_1.jpg" alt="Artwork 3">
                 </div>
-                <figcaption class="placard">
-                    <h2 class="placard-title serif"><span class="placard-num">III.</span>Fragile Geometry / 脆弱几何</h2>
-                    <span class="placard-meta">Visual Study · 2026</span>
-                </figcaption>
             </figure>
 
-            <figure class="artwork pos-4 reveal" onclick="openLightbox('4.jpg', 'Plate IV — Still Water / 止水之间 · 2026')">
+            <figure class="artwork pos-4 reveal" onclick="openLightbox('微信图片_20261222233707_737_1.jpg')">
                 <div class="frame">
-                    <img src="4.jpg" alt="Plate IV — Still Water">
+                    <img src="微信图片_20261222233707_737_1.jpg" alt="Artwork 4">
                 </div>
-                <figcaption class="placard">
-                    <h2 class="placard-title serif"><span class="placard-num">IV.</span>Still Water / 止水之间</h2>
-                    <span class="placard-meta">Photography · 2026</span>
-                </figcaption>
             </figure>
         </div>
     </main>
@@ -416,7 +362,6 @@
     <div class="lightbox" id="lightbox" onclick="closeLightbox()">
         <span class="lightbox-close">Close [Esc]</span>
         <img id="lightbox-img" src="" alt="Preview">
-        <div class="lightbox-caption serif" id="lightbox-cap"></div>
     </div>
 
     <script>
@@ -432,9 +377,8 @@
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
         // 暗室看图
-        function openLightbox(src, title) {
+        function openLightbox(src) {
             document.getElementById('lightbox-img').src = src;
-            document.getElementById('lightbox-cap').textContent = title;
             document.getElementById('lightbox').classList.add('active');
             document.body.style.overflow = 'hidden';
         }
