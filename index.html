@@ -1,5 +1,32 @@
 <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我的网站</title>
-<h1>你好，欢迎来到我的网站</h1>
+<title>我的相册</title>
+<style>
+  body{margin:0;padding:48px 20px;background:#e9eeea;color:#1f3a2e;font-family:"Songti SC",SimSun,serif}
+  header,main,footer{max-width:960px;margin:0 auto}
+  h1{font-size:clamp(40px,10vw,80px);margin:0 0 8px}
+  header p{margin:0 0 40px;font-size:18px}
+  main{columns:2 280px;column-gap:20px}
+  figure{margin:0 0 20px;break-inside:avoid;background:#fff;padding:10px}
+  img{display:block;width:100%;min-height:200px;background:#c5d1c8}
+  figcaption{padding:10px 2px 2px}
+  footer{margin-top:40px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>我的相册</h1>
+  <p>记录我喜欢的瞬间。</p >
+</header>
+<main>
+  <figure>< img src="1.jpg" alt="照片一"><figcaption>第一张照片</figcaption></figure>
+  <figure>< img src="2.jpg" alt="照片二"><figcaption>第二张照片</figcaption></figure>
+  <figure>< img src="3.jpg" alt="照片三"><figcaption>第三张照片</figcaption></figure>
+  <figure>< img src="4.jpg" alt="照片四"><figcaption>第四张照片</figcaption></figure>
+</main>
+<footer>scarlettohara.cn</footer>
+</body>
+</html>
