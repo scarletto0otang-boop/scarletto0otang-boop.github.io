@@ -130,7 +130,7 @@
 
         /* 左右自动滑动画廊 */
         .marquee-section {
-            padding: 100px 0 120px;
+            padding: 100px 0 90px;
             position: relative;
         }
 
@@ -140,7 +140,6 @@
             position: relative;
         }
 
-        /* 左右边缘与深浅紫渐变呼应的柔和过渡 */
         .marquee-wrapper::before,
         .marquee-wrapper::after {
             content: "";
@@ -207,6 +206,97 @@
             width: auto;
             display: block;
             object-fit: contain;
+        }
+
+        /* 哥特暗紫短视频展映区 + 特效 */
+        .reels-section {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 80px 48px 120px;
+            border-top: 1px solid var(--line-dark);
+        }
+
+        .reels-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 44px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .reels-title {
+            font-size: 2.2rem;
+            margin: 0;
+            letter-spacing: 0.05em;
+            color: var(--ink-black);
+        }
+
+        .reels-note {
+            font-size: 0.96rem;
+            letter-spacing: 0.1em;
+            color: var(--ink-soft-black);
+        }
+
+        .reels-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .gothic-video-card {
+            position: relative;
+            background: rgba(18, 7, 32, 0.52);
+            border: 1px solid rgba(13, 9, 18, 0.45);
+            box-shadow: 0 22px 50px rgba(13, 5, 24, 0.48), inset 0 0 28px rgba(138, 66, 214, 0.16);
+            overflow: hidden;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+        }
+
+        .gothic-video-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--ink-black);
+            box-shadow: 0 28px 60px rgba(13, 5, 24, 0.62), 0 0 24px rgba(168, 108, 235, 0.28);
+        }
+
+        /* 视频滤镜特效：暗紫胶片对比 + 轻微暗角扫描线 */
+        .gothic-video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: #0B0514;
+            overflow: hidden;
+        }
+
+        .gothic-video-frame video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            filter: contrast(1.14) saturate(0.82) brightness(0.92) hue-rotate(-8deg);
+            transition: filter 0.45s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gothic-video-card:hover .gothic-video-frame video {
+            filter: contrast(1.2) saturate(0.95) brightness(0.98) hue-rotate(-4deg);
+            transform: scale(1.02);
+        }
+
+        /* 暗角与极细暗房扫描线特效 */
+        .gothic-video-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at center, transparent 56%, rgba(10, 4, 20, 0.72) 100%),
+                repeating-linear-gradient(
+                    to bottom,
+                    rgba(255, 255, 255, 0) 0px,
+                    rgba(255, 255, 255, 0) 2px,
+                    rgba(18, 6, 34, 0.16) 3px,
+                    rgba(18, 6, 34, 0.16) 4px
+                );
         }
 
         /* 页脚与联系方式 */
@@ -281,6 +371,13 @@
         }
 
         /* 移动端适配 */
+        @media (max-width: 960px) {
+            .reels-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
         @media (max-width: 860px) {
             header {
                 padding: 20px 24px;
@@ -294,7 +391,10 @@
                 justify-self: start;
             }
             .marquee-section {
-                padding: 64px 0 80px;
+                padding: 64px 0 64px;
+            }
+            .reels-section {
+                padding: 64px 24px 80px;
             }
             .artwork {
                 height: 46vh;
@@ -327,6 +427,7 @@
         <a href="#" class="brand gothic-display">SCARLETT O'HARA</a>
         <nav>
             <a href="#works">Works</a>
+            <a href="#reels">Reels</a>
             <a href="#contact">Contact</a>
         </nav>
     </header>
@@ -350,6 +451,18 @@
         </div>
     </main>
 
+    <!-- 三个短视频展映区（含暗紫胶片滤镜、暗角与极细扫描线特效） -->
+    <section class="reels-section" id="reels">
+        <div class="reels-header">
+            <h2 class="reels-title gothic-display">Moving Shadows</h2>
+            <span class="reels-note">Three Short Clips</span>
+        </div>
+
+        <div class="reels-grid" id="reels-grid">
+            <!-- 视频卡片由下方 JavaScript 自动渲染 -->
+        </div>
+    </section>
+
     <footer id="contact">
         <span>© 2026 SCARLETT O'HARA · scarlettohara.cn</span>
         <div class="footer-contacts">
@@ -368,8 +481,6 @@
     <script>
         /* =========================================================
          * 以后如果加了第 5 张、第 6 张图，只需要在这里往后加一行文件名即可！
-         * 例如：'5.jpg',
-         * 页面会自动把它排进左右无限滑动的画廊里，不用改其他任何地方。
          * ========================================================= */
         const artworks = [
             '微信图片_20261024213053_79_1.jpg',
@@ -380,10 +491,21 @@
             // '6.jpg',
         ];
 
+        /* =========================================================
+         * 三个短视频文件名（上传到 GitHub 仓库根目录后，保持同名即可）：
+         * video1.mp4 / video2.mp4 / video3.mp4
+         * ========================================================= */
+        const videos = [
+            'video1.mp4',
+            'video2.mp4',
+            'video3.mp4',
+        ];
+
         const track = document.getElementById('gallery-track');
         const editionCount = document.getElementById('edition-count');
+        const reelsGrid = document.getElementById('reels-grid');
 
-        editionCount.textContent = `${artworks.length} Plates / scarlettohara.cn`;
+        editionCount.textContent = `${artworks.length} Plates · ${videos.length} Reels / scarlettohara.cn`;
 
         function createCard(src, index) {
             const figure = document.createElement('figure');
@@ -401,6 +523,28 @@
 
         [...artworks, ...artworks].forEach((src, i) => {
             track.appendChild(createCard(src, i % artworks.length));
+        });
+
+        videos.forEach((src, idx) => {
+            const card = document.createElement('div');
+            card.className = 'gothic-video-card';
+
+            const frame = document.createElement('div');
+            frame.className = 'gothic-video-frame';
+
+            const video = document.createElement('video');
+            video.controls = true;
+            video.preload = 'metadata';
+            video.playsInline = true;
+
+            const source = document.createElement('source');
+            source.src = src;
+            source.type = 'video/mp4';
+
+            video.appendChild(source);
+            frame.appendChild(video);
+            card.appendChild(frame);
+            reelsGrid.appendChild(card);
         });
 
         function openLightbox(src) {
