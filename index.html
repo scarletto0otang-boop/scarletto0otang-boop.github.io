@@ -6,14 +6,15 @@
     <title>SCARLETT O'HARA — Exhibition & Archive</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-gallery: #F7F5F0;     /* 美术馆暖灰白墙面 */
-            --ink: #1A1918;            /* 温润墨黑 */
-            --ink-light: #6B6761;      /* 画廊标签灰 */
-            --border-line: #E0DCD3;    /* 极细分割线 */
-            --accent: #7A232E;         /* 克制的暗酒红点缀 */
+            --bg-deep-purple: #1D0B36;   /* 深紫 */
+            --bg-mid-purple: #4B1D7A;    /* 中紫 */
+            --bg-light-purple: #B98CE8;  /* 浅紫 */
+            --ink-black: #0D0912;        /* 黑色字体 */
+            --ink-soft-black: #1A1224;   /* 次级深黑字体 */
+            --line-dark: rgba(13, 9, 18, 0.22);
         }
 
         * {
@@ -22,19 +23,23 @@
 
         body {
             margin: 0;
-            background-color: var(--bg-gallery);
-            color: var(--ink);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-            font-weight: 300;
-            line-height: 1.7;
+            /* 由深紫色向浅紫色平滑过渡 */
+            background: linear-gradient(165deg, var(--bg-deep-purple) 0%, var(--bg-mid-purple) 52%, var(--bg-light-purple) 100%);
+            background-attachment: fixed;
+            color: var(--ink-black);
+            font-family: 'UnifrakturMaguntia', 'Pirata One', Georgia, "Songti SC", "STSong", serif;
+            font-weight: 400;
+            line-height: 1.65;
             -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        .serif {
-            font-family: 'Cormorant Garamond', Georgia, "Songti SC", "STSong", serif;
+        .gothic-display {
+            font-family: 'UnifrakturMaguntia', 'Pirata One', Georgia, "Songti SC", "STSong", serif;
         }
 
-        /* 顶部极简导航 */
+        /* 顶部导航栏 */
         header {
             position: fixed;
             top: 0;
@@ -44,17 +49,16 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 28px 48px;
-            background: rgba(247, 245, 240, 0.85);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid rgba(224, 220, 211, 0.5);
+            padding: 26px 48px;
+            background: rgba(45, 16, 76, 0.45);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line-dark);
         }
 
         .brand {
-            font-size: 1.15rem;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--ink);
+            font-size: 1.35rem;
+            letter-spacing: 0.14em;
+            color: var(--ink-black);
             text-decoration: none;
         }
 
@@ -64,126 +68,145 @@
         }
 
         nav a {
-            font-size: 0.78rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--ink-light);
+            font-size: 1.05rem;
+            letter-spacing: 0.12em;
+            color: var(--ink-black);
             text-decoration: none;
-            transition: color 0.3s ease;
+            transition: opacity 0.3s ease, transform 0.3s ease;
         }
 
         nav a:hover {
-            color: var(--ink);
+            opacity: 0.7;
+            transform: translateY(-1px);
         }
 
-        /* 首屏策展引言 */
+        /* 首屏标题区 */
         .hero {
-            padding: 180px 48px 110px;
+            padding: 170px 48px 90px;
             max-width: 1320px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: 1.4fr 1fr;
             gap: 40px;
             align-items: end;
-            border-bottom: 1px solid var(--border-line);
+            border-bottom: 1px solid var(--line-dark);
         }
 
         .hero-label {
-            font-size: 0.75rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 24px;
+            font-size: 1rem;
+            letter-spacing: 0.16em;
+            color: var(--ink-soft-black);
+            margin-bottom: 20px;
             display: block;
         }
 
         .hero h1 {
-            font-size: clamp(2.8rem, 6vw, 5.2rem);
-            font-weight: 300;
-            line-height: 1.05;
+            font-size: clamp(3rem, 6.2vw, 5.6rem);
+            font-weight: 400;
+            line-height: 1.08;
             margin: 0;
-            letter-spacing: -0.01em;
-        }
-
-        .hero h1 em {
-            font-style: italic;
-            color: var(--ink-light);
+            letter-spacing: 0.03em;
+            color: var(--ink-black);
         }
 
         .hero-meta {
-            font-size: 0.92rem;
-            color: var(--ink-light);
-            max-width: 390px;
+            color: var(--ink-black);
+            max-width: 400px;
             justify-self: end;
         }
 
-        .hero-meta p {
-            margin: 0 0 12px 0;
+        .hero-meta .subtitle {
+            font-size: 1.65rem;
+            margin: 0 0 10px 0;
+            color: var(--ink-black);
+            letter-spacing: 0.04em;
         }
 
         .hero-meta .edition {
-            font-size: 0.75rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--ink);
+            font-size: 0.98rem;
+            letter-spacing: 0.12em;
+            color: var(--ink-soft-black);
         }
 
-        /* 错落式画廊展厅 */
-        .exhibition {
-            max-width: 1320px;
-            margin: 0 auto;
-            padding: 110px 48px 140px;
-        }
-
-        .artwork-row {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 24px;
-            margin-bottom: 140px;
-            align-items: start;
-        }
-
-        .artwork-row:last-child {
-            margin-bottom: 0;
-        }
-
-        .artwork {
-            cursor: zoom-in;
-        }
-
-        /* 作品位置：非对称错落排版 */
-        .pos-1 { grid-column: 1 / 8; }      /* 大幅主视觉，靠左 */
-        .pos-2 { grid-column: 9 / 13; margin-top: 120px; } /* 较窄竖幅感，靠右下沉 */
-        .pos-3 { grid-column: 2 / 6; margin-top: 40px; }   /* 居中偏左 */
-        .pos-4 { grid-column: 7 / 13; }     /* 大幅收尾，靠右 */
-
-        .frame {
-            overflow: hidden;
-            background: #EAE6DF;
+        /* 左右自动滑动画廊 */
+        .marquee-section {
+            padding: 100px 0 120px;
             position: relative;
         }
 
-        .frame img {
+        .marquee-wrapper {
             width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+            overflow: hidden;
+            position: relative;
         }
 
-        .artwork:hover .frame img {
+        /* 左右边缘与深浅紫渐变呼应的柔和过渡 */
+        .marquee-wrapper::before,
+        .marquee-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 90px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .marquee-wrapper::before {
+            left: 0;
+            background: linear-gradient(to right, rgba(42, 16, 72, 0.72), transparent);
+        }
+
+        .marquee-wrapper::after {
+            right: 0;
+            background: linear-gradient(to left, rgba(168, 126, 218, 0.72), transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            width: max-content;
+            animation: scroll-left 36s linear infinite;
+            padding: 20px 0;
+        }
+
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .artwork {
+            flex: 0 0 auto;
+            height: 62vh;
+            max-height: 560px;
+            min-height: 300px;
+            cursor: zoom-in;
+            position: relative;
+            background: rgba(20, 8, 36, 0.35);
+            border: 1px solid rgba(13, 9, 18, 0.35);
+            box-shadow: 0 22px 50px rgba(13, 5, 24, 0.45);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+        }
+
+        .artwork:hover {
             transform: scale(1.03);
+            border-color: var(--ink-black);
         }
 
-        /* 滚动渐显动画 */
-        .reveal {
-            opacity: 0;
-            transform: translateY(32px);
-            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
+        .artwork img {
+            height: 100%;
+            width: auto;
+            display: block;
+            object-fit: contain;
         }
 
         /* 页脚与联系方式 */
@@ -191,16 +214,15 @@
             max-width: 1320px;
             margin: 0 auto;
             padding: 40px 48px 56px;
-            border-top: 1px solid var(--border-line);
+            border-top: 1px solid var(--line-dark);
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 20px;
-            font-size: 0.76rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--ink-light);
+            font-size: 0.96rem;
+            letter-spacing: 0.1em;
+            color: var(--ink-black);
         }
 
         .footer-contacts {
@@ -210,21 +232,21 @@
         }
 
         .footer-contacts a {
-            color: var(--ink-light);
+            color: var(--ink-black);
             text-decoration: none;
-            transition: color 0.3s ease;
+            transition: opacity 0.3s ease;
         }
 
         .footer-contacts a:hover {
-            color: var(--ink);
+            opacity: 0.68;
         }
 
-        /* 暗室全屏看图（Lightbox） */
+        /* 全屏看图（Lightbox） */
         .lightbox {
             position: fixed;
             inset: 0;
             z-index: 999;
-            background: rgba(18, 17, 16, 0.94);
+            background: rgba(15, 6, 26, 0.94);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -242,20 +264,19 @@
         }
 
         .lightbox img {
-            max-width: 88vw;
-            max-height: 85vh;
+            max-width: 90vw;
+            max-height: 86vh;
             object-fit: contain;
-            box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
         }
 
         .lightbox-close {
             position: absolute;
             top: 32px;
             right: 40px;
-            color: #D8D4CC;
-            font-size: 0.75rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
+            color: #E8D8FA;
+            font-size: 1rem;
+            letter-spacing: 0.16em;
             cursor: pointer;
         }
 
@@ -265,23 +286,27 @@
                 padding: 20px 24px;
             }
             .hero {
-                padding: 130px 24px 64px;
+                padding: 130px 24px 60px;
                 grid-template-columns: 1fr;
-                gap: 28px;
+                gap: 24px;
             }
             .hero-meta {
                 justify-self: start;
             }
-            .exhibition {
-                padding: 64px 24px 80px;
-            }
-            .artwork-row {
-                display: block;
-                margin-bottom: 0;
+            .marquee-section {
+                padding: 64px 0 80px;
             }
             .artwork {
-                margin-top: 0 !important;
-                margin-bottom: 64px;
+                height: 46vh;
+                min-height: 260px;
+            }
+            .marquee-track {
+                gap: 24px;
+                animation-duration: 28s;
+            }
+            .marquee-wrapper::before,
+            .marquee-wrapper::after {
+                width: 40px;
             }
             footer {
                 flex-direction: column;
@@ -299,7 +324,7 @@
 <body>
 
     <header>
-        <a href="#" class="brand serif">SCARLETT O'HARA</a>
+        <a href="#" class="brand gothic-display">SCARLETT O'HARA</a>
         <nav>
             <a href="#works">Works</a>
             <a href="#contact">Contact</a>
@@ -309,43 +334,19 @@
     <section class="hero">
         <div>
             <span class="hero-label">Selected Works · 2026</span>
-            <h1 class="serif">words as weapon</h1>
+            <h1 class="gothic-display">words as weapon</h1>
         </div>
         <div class="hero-meta">
-            <p class="serif" style="font-size: 1.35rem; font-style: italic; color: var(--ink); margin-bottom: 8px;">Drowing shadows</p>
-            <span class="edition">Four Plates / scarlettohara.cn</span>
+            <p class="subtitle gothic-display">Drowing shadows</p>
+            <span class="edition" id="edition-count">Online Archive / scarlettohara.cn</span>
         </div>
     </section>
 
-    <main class="exhibition" id="works">
-        <!-- 第一组：大幅主图 + 错落副图 -->
-        <div class="artwork-row">
-            <figure class="artwork pos-1 reveal" onclick="openLightbox('微信图片_20261024213053_79_1.jpg')">
-                <div class="frame">
-                    <img src="微信图片_20261024213053_79_1.jpg" alt="Artwork 1">
-                </div>
-            </figure>
-
-            <figure class="artwork pos-2 reveal" onclick="openLightbox('微信图片_20261024213055_80_1.jpg')">
-                <div class="frame">
-                    <img src="微信图片_20261024213055_80_1.jpg" alt="Artwork 2">
-                </div>
-            </figure>
-        </div>
-
-        <!-- 第二组：偏左小幅 + 右侧大幅收尾 -->
-        <div class="artwork-row">
-            <figure class="artwork pos-3 reveal" onclick="openLightbox('微信图片_20261222233151_734_1.jpg')">
-                <div class="frame">
-                    <img src="微信图片_20261222233151_734_1.jpg" alt="Artwork 3">
-                </div>
-            </figure>
-
-            <figure class="artwork pos-4 reveal" onclick="openLightbox('微信图片_20261222233707_737_1.jpg')">
-                <div class="frame">
-                    <img src="微信图片_20261222233707_737_1.jpg" alt="Artwork 4">
-                </div>
-            </figure>
+    <main class="marquee-section" id="works">
+        <div class="marquee-wrapper">
+            <div class="marquee-track" id="gallery-track">
+                <!-- 图片由下方 JavaScript 自动读取并无缝顺延排列 -->
+            </div>
         </div>
     </main>
 
@@ -358,25 +359,50 @@
         </div>
     </footer>
 
-    <!-- 暗室大图预览 -->
+    <!-- 全屏看图 -->
     <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-        <span class="lightbox-close">Close [Esc]</span>
+        <span class="lightbox-close gothic-display">Close [Esc]</span>
         <img id="lightbox-img" src="" alt="Preview">
     </div>
 
     <script>
-        // 滚动渐显效果
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.15 });
+        /* =========================================================
+         * 以后如果加了第 5 张、第 6 张图，只需要在这里往后加一行文件名即可！
+         * 例如：'5.jpg',
+         * 页面会自动把它排进左右无限滑动的画廊里，不用改其他任何地方。
+         * ========================================================= */
+        const artworks = [
+            '微信图片_20261024213053_79_1.jpg',
+            '微信图片_20261024213055_80_1.jpg',
+            '微信图片_20261222233151_734_1.jpg',
+            '微信图片_20261222233707_737_1.jpg',
+            // '5.jpg',
+            // '6.jpg',
+        ];
 
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        const track = document.getElementById('gallery-track');
+        const editionCount = document.getElementById('edition-count');
 
-        // 暗室看图
+        editionCount.textContent = `${artworks.length} Plates / scarlettohara.cn`;
+
+        function createCard(src, index) {
+            const figure = document.createElement('figure');
+            figure.className = 'artwork';
+            figure.onclick = () => openLightbox(src);
+
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = `Artwork ${index + 1}`;
+            img.loading = 'eager';
+
+            figure.appendChild(img);
+            return figure;
+        }
+
+        [...artworks, ...artworks].forEach((src, i) => {
+            track.appendChild(createCard(src, i % artworks.length));
+        });
+
         function openLightbox(src) {
             document.getElementById('lightbox-img').src = src;
             document.getElementById('lightbox').classList.add('active');
